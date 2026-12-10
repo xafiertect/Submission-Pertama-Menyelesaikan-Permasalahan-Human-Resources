@@ -1,0 +1,101 @@
+# Proyek Akhir: Menyelesaikan Permasalahan Perusahaan Human Resources (PT Jaya Jaya Maju)
+
+## Business Understanding
+
+**PT Jaya Jaya Maju** merupakan perusahaan multinasional yang telah berdiri sejak tahun 2000 dan memiliki lebih dari 1.000 karyawan yang tersebar di berbagai departemen (*Research & Development*, *Sales*, dan *Human Resources*). Meskipun telah berkembang pesat, perusahaan menghadapi tantangan serius dalam pengelolaan sumber daya manusia berupa tingginya tingkat keluarnya karyawan (*attrition rate*) yang melebihi angka 10% — tepatnya mencapai **16,92%** berdasarkan data karyawan yang berlabel (179 dari 1.058 karyawan).
+
+Tingginya *attrition rate* berdampak langsung pada meningkatnya biaya rekrutmen dan pelatihan karyawan baru, terganggunya produktivitas tim, serta hilangnya talenta berpengalaman. Untuk mengatasi persoalan ini, departemen HR membutuhkan analisis berbasis data untuk mengidentifikasi faktor-faktor utama penyebab *attrition*, *business dashboard* untuk memantau kondisi karyawan secara berkala, serta model prediktif untuk mendeteksi karyawan yang berisiko tinggi keluar sedini mungkin.
+
+### Permasalahan Bisnis
+
+Permasalahan bisnis yang diselesaikan dalam proyek ini meliputi:
+
+1. **Identifikasi Faktor Penyebab *Attrition*:** Faktor demografis, finansial, beban kerja, maupun kepuasan kerja apa saja yang paling berpengaruh terhadap tingginya *attrition rate* di PT Jaya Jaya Maju?
+2. **Pemetaan Kelompok Karyawan Paling Rentan:** Departemen, *job role*, dan *job level* mana yang memiliki tingkat *attrition* tertinggi sehingga perlu menjadi prioritas intervensi HR?
+3. **Deteksi Dini Risiko *Attrition*:** Bagaimana memprediksi probabilitas *attrition* pada **412 karyawan yang belum memiliki label `Attrition`** agar tim HR dapat mengambil tindakan retensi secara proaktif?
+4. **Pemantauan Kinerja HR (*Business Dashboard*):** Bagaimana menyajikan metrik dan tren *attrition* secara visual dan mudah dipahami oleh manajemen HR?
+
+### Cakupan Proyek
+
+Cakupan pengerjaan proyek ini meliputi seluruh tahapan *end-to-end Data Science*:
+
+1. **Data Understanding & Exploratory Data Analysis (EDA):** Inspeksi kualitas data (1.470 baris, 35 kolom), pengecekan *missing values* (412 baris pada `Attrition`), duplikasi, kolom konstan (`EmployeeCount`, `Over18`, `StandardHours`), serta analisis univariat, multivariat, dan korelasi di [notebook.ipynb](notebook.ipynb).
+2. **Data Preparation / Preprocessing:** Pemisahan data berlabel (1.058 baris) dan tanpa label (412 baris), penghapusan kolom konstan/ID, ekspor dataset bersih (`employee_data_clean.csv`) untuk kebutuhan *dashboard*, *stratified train-test split* (80:20), serta pembangunan `ColumnTransformer` (`StandardScaler` untuk fitur numerik dan `OneHotEncoder` untuk fitur kategorikal).
+3. **Modeling & Hyperparameter Tuning:** Perbandingan 5 algoritma klasifikasi (*Logistic Regression*, *Random Forest*, *Gradient Boosting*, *Extra Trees*, dan *SVC*) menggunakan *Stratified 5-Fold Cross-Validation*, dilanjutkan dengan *hyperparameter tuning* (`GridSearchCV`) berbasis metrik `ROC-AUC`.
+4. **Evaluation & Inference:** Evaluasi model terbaik pada *test set* menggunakan *Accuracy*, *Precision*, *Recall*, *F1-Score*, *ROC-AUC*, *Confusion Matrix*, kurva ROC & Precision-Recall, analisis koefisien fitur, penyimpanan model (`model/attrition_model.joblib`), serta pembuatan skrip inferensi [prediction.py](prediction.py) untuk memprediksi 412 karyawan tanpa label (`employee_attrition_predictions.csv`).
+5. **Business Dashboard & Rekomendasi:** Penyusunan *Business Dashboard* (`contoh-dashboard.jpg` serta data siap pakai `employee_data_clean.csv` untuk Looker Studio / Metabase) dan penyusunan rekomendasi *action items* strategis bagi tim HR.
+
+### Persiapan
+
+**Sumber data:** Dataset resmi Dicoding Academy — [Employee Data (PT Jaya Jaya Maju)](https://github.com/dicodingacademy/dicoding_dataset/tree/main/employee) (`employee_data.csv`).
+
+**Setup environment:**
+
+```bash
+# Membuat virtual environment
+python3 -m venv .venv
+
+# Mengaktifkan virtual environment
+# Linux / macOS:
+source .venv/bin/activate
+# Windows:
+# .venv\Scripts\activate
+
+# Menginstal dependensi
+pip install -r requirements.txt
+```
+
+**Menjalankan analisis dan skrip prediksi:**
+
+```bash
+# Membuka atau mengeksekusi notebook analisis
+jupyter notebook notebook.ipynb
+
+# Menjalankan skrip prediksi pada 412 karyawan tanpa label
+python prediction.py
+
+# Atau memprediksi file CSV kustom:
+python prediction.py --input employee_data.csv --output employee_attrition_predictions.csv
+```
+
+## Business Dashboard
+
+*Business Dashboard* HR Attrition PT Jaya Jaya Maju menyajikan ringkasan KPI dan faktor-faktor utama *attrition* agar tim manajemen HR dapat memantau tingkat keluar karyawan serta kelompok paling berisiko secara cepat.
+
+Metrik dan visualisasi utama yang ditampilkan pada *dashboard*:
+
+- **KPI Utama:** Total karyawan berlabel (**1.058 karyawan**, ditambah 412 karyawan tanpa label), *Attrition Rate* aktual (**16,92%** / 179 karyawan keluar vs target <10%), serta jumlah karyawan berisiko tinggi hasil prediksi model (**29 orang kategori *High Risk*** dari 412 karyawan tanpa label).
+- **Attrition Rate berdasarkan *OverTime*:** Menunjukkan lonjakan drastis *attrition* pada karyawan yang lembur (**31,9%**) dibanding yang tidak lembur (**10,8%**).
+- **Attrition Rate per *Department* dan *Job Level*:** Memperlihatkan departemen **Sales (20,7%)** dan karyawan **Job Level 1 (27,4%)** sebagai area paling rentan.
+- **Attrition Rate berdasarkan *Job Role*:** Menyoroti *Sales Representative* (**43,1%**), *Laboratory Technician* (**26,1%**), dan *Human Resources* (**20,0%**) sebagai peran dengan tingkat keluar tertinggi.
+- **Perbandingan *Monthly Income*:** Memperlihatkan bahwa karyawan yang keluar memiliki distribusi pendapatan bulanan jauh lebih rendah (rata-rata **$4.872,94**) dibanding yang bertahan (rata-rata **$6.982,93**).
+
+Dataset bersih `employee_data_clean.csv` dan hasil prediksi `employee_attrition_predictions.csv` juga telah disiapkan apabila *dashboard* ingin diunggah ke *BI tools* interaktif seperti Looker Studio, Metabase, atau Tableau.
+
+- **Link Dashboard Interaktif (Opsional):** `[Tambahkan link Looker Studio / Metabase / Tableau Anda di sini jika dipublikasikan]`
+
+![HR Attrition Business Dashboard](contoh-dashboard.jpg)
+
+## Conclusion
+
+Berdasarkan analisis eksplorasi data (EDA) dan pemodelan *machine learning* terhadap dataset PT Jaya Jaya Maju, diperoleh kesimpulan utama sebagai berikut:
+
+1. **Tingkat *Attrition* Melampaui Target:** Dari 1.058 karyawan yang memiliki label, sebanyak **179 karyawan (16,92%)** keluar dari perusahaan — masih jauh di atas ambang batas 10%.
+2. **Faktor Pendorong Utama *Attrition*:**
+   - **Lembur (*OverTime*):** Karyawan yang bekerja lembur memiliki *attrition rate* **31,92%** (hampir 3× lebih tinggi dibanding yang tidak lembur sebesar **10,79%**), dan menjadi koefisien pendorong terkuat di model (`+0,8780`).
+   - **Perjalanan Dinas & Status Pribadi:** Karyawan dengan intensitas dinas tinggi (`Travel_Frequently`: **24,88%**) dan berstatus `Single` (**26,70%**) memiliki kecenderungan keluar lebih tinggi.
+   - **Level Awal, Pendapatan & Masa Kerja Rendah:** Karyawan **Job Level 1 (27,41%)**, tanpa opsi saham (`StockOptionLevel = 0`: **25,69%**), berpenghasilan bulanan lebih rendah (rata-rata **$4.872,94** vs **$6.982,93**), serta berusia lebih muda (rata-rata **33,47 tahun** vs **37,79 tahun**) paling rentan mengalami *attrition*.
+   - **Departemen & Peran Kritis:** Departemen **Sales (20,69%)** serta peran *Sales Representative* (**43,1%**), *Laboratory Technician* (**26,1%**), dan *Human Resources* (**20,0%**) mencatat tingkat *attrition* tertinggi.
+   - **Kesejahteraan & Lingkungan Kerja:** Skor terendah pada *Work-Life Balance* (`1`: **32,14%**) dan *Environment Satisfaction* (`1`: **27,27%**) serta lamanya waktu sejak promosi terakhir (`YearsSinceLastPromotion`) berkorelasi erat dengan keluarnya karyawan.
+3. **Performa Model Prediktif:** Model **Logistic Regression (Tuned)** (`C=0.25`) terpilih sebagai model terbaik dengan *5-Fold CV ROC-AUC* sebesar **0,8278** dan performa pada *test set* (212 karyawan): **ROC-AUC = 0,8286**, **Accuracy = 87,74%**, **Precision = 72,73%**, **Recall = 44,44%**, dan **F1-Score = 55,17%**.
+4. **Hasil Deteksi Dini pada 412 Karyawan Tanpa Label:** Menggunakan [prediction.py](prediction.py), teridentifikasi **40 karyawan** diprediksi keluar (`PredictedAttrition = 1`), dengan rincian **29 karyawan *High Risk*** (probabilitas > 60%), **50 karyawan *Medium Risk*** (30–60%), dan **333 karyawan *Low Risk*** (≤ 30%). Hasil lengkap tersedia di `employee_attrition_predictions.csv`.
+
+### Rekomendasi Action Items (Optional)
+
+Untuk menurunkan *attrition rate* PT Jaya Jaya Maju hingga di bawah 10%, berikut beberapa rekomendasi langkah konkret yang dapat dijalankan tim HR dan manajemen:
+
+- **Audit & Batasi Beban Lembur (*OverTime*):** Lakukan evaluasi distribusi beban kerja pada divisi yang sering lembur (khususnya *Sales* dan *R&D / Laboratory Technician*), terapkan batas jam lembur bulanan, serta sediakan kompensasi lembur atau *time-off in lieu* yang adil.
+- **Program Retensi Khusus *Job Level 1* & *Sales Representative*:** Tinjau ulang struktur gaji pokok, insentif penjualan, serta skema *Stock Option* bagi karyawan *Job Level 1* dan karyawan berstatus *Single* agar kompensasi lebih kompetitif di pasar.
+- **Perjelas Jalur Karier & Promosi:** Buat jalur kenaikan jabatan (*career path*) dan evaluasi promosi yang transparan bagi karyawan yang sudah lama berada di peran yang sama tanpa promosi (`YearsSinceLastPromotion` tinggi).
+- **Perbaiki *Work-Life Balance* & Kebijakan Perjalanan Dinas:** Kurangi frekuensi perjalanan dinas yang tidak esensial (`Travel_Frequently`) dengan memanfaatkan rapat daring, serta lakukan survei kepuasan lingkungan kerja rutin bagi unit dengan skor *Environment Satisfaction* dan *Work-Life Balance* rendah.
+- **Intervensi Proaktif untuk 29 Karyawan *High Risk*:** Gunakan daftar prioritas dari `employee_attrition_predictions.csv` (dimulai dari probabilitas tertinggi seperti `EmployeeId` 949, 1364, 616, 1139, 1444) untuk melakukan sesi *stay interview* 1-on-1 guna memahami kendala mereka sebelum mengajukan pengunduran diri.
