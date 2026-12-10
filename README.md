@@ -60,21 +60,32 @@ python prediction.py --input employee_data.csv --output employee_attrition_predi
 
 ## Business Dashboard
 
-*Business Dashboard* HR Attrition PT Jaya Jaya Maju menyajikan ringkasan KPI dan faktor-faktor utama *attrition* agar tim manajemen HR dapat memantau tingkat keluar karyawan serta kelompok paling berisiko secara cepat.
-
-Metrik dan visualisasi utama yang ditampilkan pada *dashboard*:
-
-- **KPI Utama:** Total karyawan berlabel (**1.058 karyawan**, ditambah 412 karyawan tanpa label), *Attrition Rate* aktual (**16,92%** / 179 karyawan keluar vs target <10%), serta jumlah karyawan berisiko tinggi hasil prediksi model (**29 orang kategori *High Risk*** dari 412 karyawan tanpa label).
-- **Attrition Rate berdasarkan *OverTime*:** Menunjukkan lonjakan drastis *attrition* pada karyawan yang lembur (**31,9%**) dibanding yang tidak lembur (**10,8%**).
-- **Attrition Rate per *Department* dan *Job Level*:** Memperlihatkan departemen **Sales (20,7%)** dan karyawan **Job Level 1 (27,4%)** sebagai area paling rentan.
-- **Attrition Rate berdasarkan *Job Role*:** Menyoroti *Sales Representative* (**43,1%**), *Laboratory Technician* (**26,1%**), dan *Human Resources* (**20,0%**) sebagai peran dengan tingkat keluar tertinggi.
-- **Perbandingan *Monthly Income*:** Memperlihatkan bahwa karyawan yang keluar memiliki distribusi pendapatan bulanan jauh lebih rendah (rata-rata **$4.872,94**) dibanding yang bertahan (rata-rata **$6.982,93**).
-
-Dataset bersih `employee_data_clean.csv` dan hasil prediksi `employee_attrition_predictions.csv` juga telah disiapkan apabila *dashboard* ingin diunggah ke *BI tools* interaktif seperti Looker Studio, Metabase, atau Tableau.
-
-- **Link Dashboard Interaktif (Opsional):** `[Tambahkan link Looker Studio / Metabase / Tableau Anda di sini jika dipublikasikan]`
+*Business Dashboard* HR Attrition PT Jaya Jaya Maju dibuat untuk membantu tim manajemen HR memahami kondisi karyawan serta memonitor berbagai faktor yang memengaruhi tingginya *attrition rate* secara cepat dan terstruktur.
 
 ![HR Attrition Business Dashboard](contoh-dashboard.jpg)
+
+### Ringkasan Hasil Dashboard
+
+| Metrik / Dimensi | Hasil Utama | Keterangan |
+| :--- | :--- | :--- |
+| **Total Karyawan Berlabel** | **1.058 karyawan** | Ditambah 412 karyawan aktif tanpa label |
+| **Attrition Rate Aktual** | **16,92%** (179 keluar) | Melebihi batas target perusahaan (<10%) |
+| **Prediksi *High Risk* (Unlabeled)** | **29 karyawan** | Probabilitas keluar >60% (total 40 diprediksi keluar) |
+| **Attrition: *OverTime* (Yes vs No)** | **31,9% vs 10,8%** | Lembur menaikkan risiko *attrition* hampir 3× lipat |
+| **Departemen Tertinggi** | **Sales (20,7%)** | Diikuti HR (15,8%) dan R&D (15,3%) |
+| ***Job Level* Paling Rentan** | **Job Level 1 (27,4%)** | Jauh di atas Level 2 (10,2%) dan Level 4 (5,0%) |
+| ***Job Role* Tertinggi** | **Sales Representative (43,1%)** | Diikuti Laboratory Technician (26,1%) & HR (20,0%) |
+| **Rata-rata *Monthly Income*** | **$4.872,94 vs $6.982,93** | Karyawan yang keluar bergaji rata-rata lebih rendah |
+
+### Akses & Setup Metabase Dashboard
+
+Untuk memantau *dashboard* secara interaktif melalui **Metabase**, gunakan kredensial login berikut (sesuai instruksi proyek):
+
+- **URL Lokal:** `http://localhost:3000`
+- **Email / Username:** `root@mail.com`
+- **Password:** `root123`
+- **File Database Metabase:** `metabase.db.mv.db` *(diekspor dari container Metabase melalui perintah `docker cp metabase:/metabase.db/metabase.db.mv.db ./` atau `podman cp metabase:/metabase.db/metabase.db.mv.db ./`)*
+- **Dataset Pendukung Dashboard:** `employee_data_clean.csv` & `employee_attrition_predictions.csv` (dapat diunggah ke PostgreSQL/Supabase menggunakan `upload_to_postgres.py`).
 
 ## Conclusion
 
