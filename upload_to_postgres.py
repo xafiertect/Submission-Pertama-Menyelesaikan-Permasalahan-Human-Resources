@@ -26,6 +26,11 @@ def upload_tables(db_url: str) -> None:
     # Pastikan format driver kompatibel dengan psycopg2 atau psycopg (v3)
     if db_url.startswith("postgres://"):
         db_url = db_url.replace("postgres://", "postgresql://", 1)
+    if db_url.startswith("postgresql://"):
+        try:
+            import psycopg  # noqa: F401
+        except ImportError:
+            db_url = db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
 
     engine = create_engine(db_url)
 
