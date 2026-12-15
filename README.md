@@ -1,6 +1,27 @@
+<div align="center">
+
 # Proyek Akhir: Menyelesaikan Permasalahan Perusahaan Human Resources (PT Jaya Jaya Maju)
 
-## Business Understanding
+**HR Attrition Analytics · Exploratory Data Analysis · Predictive Modeling · Metabase BI Dashboard**
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" alt="Scikit-Learn" />
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <br />
+  <img src="https://img.shields.io/badge/Metabase-509EE3?style=for-the-badge&logo=metabase&logoColor=white" alt="Metabase" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+</p>
+
+</div>
+
+---
+
+## 📖 Business Understanding
 
 **PT Jaya Jaya Maju** merupakan perusahaan multinasional yang telah berdiri sejak tahun 2000 dan memiliki lebih dari 1.000 karyawan yang tersebar di berbagai departemen (*Research & Development*, *Sales*, dan *Human Resources*). Meskipun telah berkembang pesat, perusahaan menghadapi tantangan serius dalam pengelolaan sumber daya manusia berupa tingginya tingkat keluarnya karyawan (*attrition rate*) yang melebihi angka 10% — tepatnya mencapai **16,92%** berdasarkan data karyawan yang berlabel (179 dari 1.058 karyawan).
 
@@ -58,7 +79,7 @@ python prediction.py
 python prediction.py --input employee_data.csv --output employee_attrition_predictions.csv
 ```
 
-## Business Dashboard
+## 📊 Business Dashboard
 
 *Business Dashboard* HR Attrition PT Jaya Jaya Maju dibuat untuk membantu tim manajemen HR memahami kondisi karyawan serta memonitor berbagai faktor yang memengaruhi tingginya *attrition rate* secara cepat dan terstruktur.
 
@@ -102,7 +123,7 @@ podman run -d -p 3000:3000 \
   --name metabase docker.io/metabase/metabase:latest
 ```
 
-## Conclusion
+## ✅ Conclusion
 
 Berdasarkan analisis eksplorasi data (EDA) dan pemodelan *machine learning* terhadap dataset PT Jaya Jaya Maju, diperoleh kesimpulan utama sebagai berikut:
 
